@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบคำนวนเเนวโน้มผลเลขหวย</title>
+      <h3>dev:zegxme</h3>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+.container{
+    max-width:420px;
+    margin:auto;
+    background:#1e1e1e;
+    padding:20px;
+    border-radius:15px;
+}
+input{
+    width:90%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+}
+.result-box{
+    margin-top:15px;
+    background:#000;
+    padding:10px;
+    border-radius:10px;
+    font-size:16px;
+    text-align:left;
+}
+button{
+    padding:10px 15px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    background:#4caf50;
+    color:#fff;
+}
+.history{
+    margin-top:20px;
+    background:#000;
+    padding:10px;
+    border-radius:10px;
+    max-height:200px;
+    overflow-y:auto;
+    text-align:left;
+}
+.history p{
+    margin:5px 0;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ระบบคำนวนเเนวโน้ม<h2>
+      <h3>ผลหวยหุ้น,ไทย,ฮานอย,ลาว<h3>
+
+    <input type="number" id="num3" placeholder="กรอกเลข 3 ตัว" oninput="calculate()">
+    <input type="number" id="num2" placeholder="กรอกเลข 2 ตัว" oninput="calculate()">
+
+    <div class="result-box" id="results">
+        บวก: -<br>
+        ลบ: -<br>
+        คูณ: -<br>
+        หาร: -
+    </div>
+
+    <button onclick="saveResult()">บันทึกผล</button>
+
+    <div class="history" id="history">
+        <strong>ประวัติที่บันทึก</strong>
+    </div>
+</div>
+
+<script>
+let lastResults = "";
+
+function calculate(){
+    let num3 = parseFloat(document.getElementById("num3").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+
+    if(isNaN(num3) || isNaN(num2)){
+        document.getElementById("results").innerHTML = `
+            บวก: -<br>
+            ลบ: -<br>
+            คูณ: -<br>
+            หาร: -
+        `;
+        return;
+    }
+
+    let plus = num3 + num2;
+    let minus = num3 - num2;
+    let multiply = num3 * num2;
+    let divide = num2 !== 0 ? (num3 / num2) : "ห้ามหารด้วย 0";
+
+    document.getElementById("results").innerHTML = `
+        บวก: ${plus}<br>
+        ลบ: ${minus}<br>
+        คูณ: ${multiply}<br>
+        หาร: ${divide}
+    `;
+
+    lastResults = `
+        ${num3} และ ${num2}
+        | บวก:${plus}
+        | ลบ:${minus}
+        | คูณ:${multiply}
+        | หาร:${divide}
+    `;
+}
+
+function saveResult(){
+    if(lastResults === ""){
+        alert("กรอกตัวเลขก่อนบันทึก");
+        return;
+    }
+
+    let historyDiv = document.getElementById("history");
+    let p = document.createElement("p");
+    p.textContent = lastResults;
+    historyDiv.appendChild(p);
+
+    document.getElementById("num3").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("results").innerHTML = `
+        บวก: -<br>
+        ลบ: -<br>
+        คูณ: -<br>
+        หาร: -
+    `;
+    lastResults = "";
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
